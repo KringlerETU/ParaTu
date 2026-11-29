@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <title>Un recuerdo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <p class="kicker">Para tu</p>
+    <h1>Un recuerdo</h1>
+    <p class="intro">Un paseo de un solo día. Ábrelo con la contraseña y recórrelo con calma.</p>
+  </header>
+
+  <!-- Botón dibujado: aparece al abrir el diario; sin reproductor de vídeo visible. -->
+  <button id="audio-toggle" class="audio-toggle" type="button" hidden aria-label="Silenciar música" title="Silenciar música">
+    <svg class="icono-sonido" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.2c0-1 .8-1.7 1.7-1.7h2.6l4-3.1c.5-.4 1.2 0 1.2.6v12c0 .7-.8 1-1.3.6l-3.9-3.1H5.7C4.8 14.5 4 13.8 4 12.8z" />
+      <path d="M15.6 9c1.2 1 1.7 1.9 1.7 3s-.5 2-1.7 3" />
+      <path d="M18.2 6.4c2.1 1.6 3.2 3.4 3.2 5.6s-1.1 4-3.2 5.6" />
+    </svg>
+    <svg class="icono-silenciado" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.2c0-1 .8-1.7 1.7-1.7h2.6l4-3.1c.5-.4 1.2 0 1.2.6v12c0 .7-.8 1-1.3.6l-3.9-3.1H5.7C4.8 14.5 4 13.8 4 12.8z" />
+      <path d="M15.8 9.6l5 4.8" />
+      <path d="M20.8 9.5l-5 4.9" />
+    </svg>
+  </button>
+  <audio id="musica" preload="none" loop></audio>
+
+  <section id="gate" class="gate" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="stamp" aria-hidden="true">&#10022;</div>
+      <h2 id="gate-title">Puerta de acceso</h2>
+      <p id="gate-hint" class="gate-hint">Escribe la contraseña para abrir el diario.</p>
+      <form id="gate-form" novalidate onsubmit="return false">
+        <label for="pass">Contraseña</label>
+        <input id="pass" type="password" autocomplete="off" spellcheck="false" required>
+        <button type="submit">Abrir</button>
+      </form>
+      <p id="gate-error" class="error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <!-- El cliente crea aquí las tarjetas después de validar el sentinela cifrado. -->
+  <section id="timeline" class="timeline" aria-label="Linea temporal del viaje"></section>
+
+  <footer class="cierre">
+    <p>Y esto fue solo el principio.</p>
+    <p class="firma">Para tu, siempre. <span aria-hidden="true">&#9829;</span></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
