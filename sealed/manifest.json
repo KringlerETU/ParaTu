@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "iterations": 310000,
+  "files": [
+    {
+      "id": "00",
+      "orden": 1,
+      "fecha": "2026-11-21T09:11:18",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/00.enc",
+      "salt": "TmMEPdscYfujW/aOl9pdtg==",
+      "iv": "vgwngZ3yOQ4JTce2"
+    },
+    {
+      "id": "01",
+      "orden": 2,
+      "fecha": "2026-11-21T09:26:09",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/01.enc",
+      "salt": "UHqYUvJUxzwXQXdE66Cbxg==",
+      "iv": "4hKXfuTc5LorfBqp"
+    },
+    {
+      "id": "02",
+      "orden": 3,
+      "fecha": "2026-11-21T09:40:36",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/02.enc",
+      "salt": "BqnXW3eJdY3vmGFHQsPrmQ==",
+      "iv": "6OBH2KBhjbhHneiS"
+    },
+    {
+      "id": "03",
+      "orden": 4,
+      "fecha": "2026-11-21T09:57:49",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/03.enc",
+      "salt": "8f5FUACpZiQoUi4jUmOu9Q==",
+      "iv": "ax2/2Q8Rvf4PoZH/"
+    },
+    {
+      "id": "04",
+      "orden": 5,
+      "fecha": "2026-11-21T10:24:05",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/04.enc",
+      "salt": "ronJtU0GnbVKpOyyKrETkg==",
+      "iv": "/33mNyv9ithMxC8w"
+    },
+    {
+      "id": "05",
+      "orden": 6,
+      "fecha": "2026-11-21T10:28:44",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/05.enc",
+      "salt": "AJhKdtyBQhhTXr8rqILZiw==",
+      "iv": "EjCWx0Lq3B3zMZ6A"
+    },
+    {
+      "id": "06",
+      "orden": 7,
+      "fecha": "2026-11-21T10:28:54",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/06.enc",
+      "salt": "VgsyihOK4CnWy/gzV4roDw==",
+      "iv": "Gm5V4J3d3Zq/OfjJ"
+    },
+    {
+      "id": "07",
+      "orden": 8,
+      "fecha": "2026-11-21T10:30:06",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/07.enc",
+      "salt": "14yQ2hZwDC4sFGQO66BHag==",
+      "iv": "RAf5IC5XnnIy9TI4"
+    },
+    {
+      "id": "08",
+      "orden": 9,
+      "fecha": "2026-11-21T10:48:09",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/08.enc",
+      "salt": "wtDmGN5hKvmxwTaP3Y4xsA==",
+      "iv": "N4A8+gaF0L7ngXN3"
+    },
+    {
+      "id": "09",
+      "orden": 10,
+      "fecha": "2026-11-21T10:48:36",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/09.enc",
+      "salt": "UtYmoD1CZ4oKwwDHK0kEaw==",
+      "iv": "Cs+xUJylclInLg/R"
+    },
+    {
+      "id": "10",
+      "orden": 11,
+      "fecha": "2026-11-21T10:49:34",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/10.enc",
+      "salt": "+uGKp2HDy/LudcAbQz7JmQ==",
+      "iv": "5SGM9QYMXEt3IWUO"
+    },
+    {
+      "id": "11",
+      "orden": 12,
+      "fecha": "2026-11-21T10:56:41",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/11.enc",
+      "salt": "B0sZbu2HOYQWdmYFPTRtYQ==",
+      "iv": "oHbvpWlkTOn9tSlP"
+    },
+    {
+      "id": "12",
+      "orden": 13,
+      "fecha": "2026-11-21T11:20:51",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/12.enc",
+      "salt": "6ctQoiidZuah+4AFRdiv1w==",
+      "iv": "64Eelosfd02GeORc"
+    },
+    {
+      "id": "13",
+      "orden": 14,
+      "fecha": "2026-11-21T11:54:35",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/13.enc",
+      "salt": "iCIiOpUk/ZW/4IMGYHxJtA==",
+      "iv": "7TeXHP6VasUFwh6K"
+    },
+    {
+      "id": "14",
+      "orden": 15,
+      "fecha": "2026-11-21T12:52:45",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/14.enc",
+      "salt": "UFcR+2Z5JaiZs8HyQu+LDA==",
+      "iv": "DAwTK8havtChxOye"
+    },
+    {
+      "id": "15",
+      "orden": 16,
+      "fecha": "2026-11-21T12:52:54",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/15.enc",
+      "salt": "LgFrF7VEsudf+sO5GXaMpg==",
+      "iv": "8bjbSmds9TMluz9x"
+    },
+    {
+      "id": "16",
+      "orden": 17,
+      "fecha": "2026-11-21T12:53:14",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/16.enc",
+      "salt": "wDYoEYgCc+pLv9B6kdI/0g==",
+      "iv": "tlS07EKe2AJ6Jwsh"
+    },
+    {
+      "id": "17",
+      "orden": 18,
+      "fecha": "2026-11-21T12:53:50",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/17.enc",
+      "salt": "Jr29xCe4hcq+wg0e7gri7g==",
+      "iv": "by2wu3ZLlXxCddKh"
+    },
+    {
+      "id": "18",
+      "orden": 19,
+      "fecha": "2026-11-21T12:54:06",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/18.enc",
+      "salt": "NGLmDU7J4ez+vTX+mgfB7A==",
+      "iv": "412AQSpwRGkRNxD4"
+    },
+    {
+      "id": "19",
+      "orden": 20,
+      "fecha": "2026-11-21T12:54:43",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/19.enc",
+      "salt": "e5SoYSxtS2fsTx/lJNY0kQ==",
+      "iv": "CbHWRdGe3Te41HF2"
+    },
+    {
+      "id": "20",
+      "orden": 21,
+      "fecha": "2026-11-21T12:54:50",
+      "type": "video",
+      "mime": "video/mp4",
+      "file": "media/20.enc",
+      "salt": "ZjUqZqhz9YD/ZWxRCKPBOQ==",
+      "iv": "tgqaHQb734KZsDn7"
+    },
+    {
+      "id": "21",
+      "orden": 22,
+      "fecha": "2026-11-21T12:55:29",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/21.enc",
+      "salt": "Y/j7ya3oHfKfdo2qxwbvHQ==",
+      "iv": "ZhREzXk0SlEABlFf"
+    },
+    {
+      "id": "22",
+      "orden": 23,
+      "fecha": "2026-11-21T13:56:13",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/22.enc",
+      "salt": "tCbKildlJlVeP+s8/ePiwA==",
+      "iv": "QR/yh7vT6b61U5h7"
+    },
+    {
+      "id": "23",
+      "orden": 24,
+      "fecha": "2026-11-21T14:59:27",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/23.enc",
+      "salt": "9CK0Qt3G5vQtEFqKXOFj3g==",
+      "iv": "Tjc8CGEzCkDDvoag"
+    },
+    {
+      "id": "24",
+      "orden": 25,
+      "fecha": "2026-11-21T15:00:16",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/24.enc",
+      "salt": "EJaUgbSlkP9D5xS7zcXILw==",
+      "iv": "0HbuwaPc+n6x1q+m"
+    },
+    {
+      "id": "25",
+      "orden": 26,
+      "fecha": "2026-11-21T17:17:24",
+      "type": "image",
+      "mime": "image/webp",
+      "file": "media/25.enc",
+      "salt": "ARxptExYsJOii5hIJTjJmw==",
+      "iv": "A6+aVd5rLbuQvudE"
+    }
+  ],
+  "texts": {
+    "file": "texts.enc",
+    "salt": "DtNOlAnRsHi6tes0OxbsrA==",
+    "iv": "kySAp6NdYSWBdXwL"
+  },
+  "audio": {
+    "file": "media/audio.enc",
+    "mime": "audio/mpeg",
+    "salt": "rAsa7pySFyJmbgT2dbsErA==",
+    "iv": "CrMkeQr+78bIdB3f"
+  },
+  "sentinel": {
+    "file": "sentinel.enc",
+    "salt": "4By6A/csHd064ziCprtdew==",
+    "iv": "JIRtJMuhLNr9pxLy"
+  }
+}

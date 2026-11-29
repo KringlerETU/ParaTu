@@ -1,0 +1,15 @@
+Photos-1-001.zip
+photos-original/
+audio/
+tools/__pycache__/
+public/
+dist/
+.node/
+.gitportable/
+node_modules/
+.env.local
+env.local
+*.tmp
+*.temp
+*clave*
+*password*.txt

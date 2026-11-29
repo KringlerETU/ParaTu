@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Un recuerdo.">
+  <title>Un recuerdo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <div class="stamp" aria-hidden="true">&#10022;</div>
+      <p class="kicker">Para tu</p>
+      <h1>Un recuerdo</h1>
+      <p class="gate-hint">Escribe la contraseña que te dejé para abrirlo.</p>
+      <form id="gate-form" novalidate onsubmit="return false">
+        <label for="pass" class="sr-only">Contraseña</label>
+        <input id="pass" type="password" autocomplete="off" spellcheck="false" placeholder="Contraseña" required>
+        <button type="submit">Abrir</button>
+      </form>
+      <p id="gate-error" class="error" role="alert" aria-live="polite"></p>
+      <p id="gate-note" class="note" hidden></p>
+    </div>
+  </div>
+
+  <main id="story" hidden>
+    <header class="cover">
+      <p class="kicker">Un día, una sola vez</p>
+      <h1 id="story-title"></h1>
+      <p id="story-intro" class="intro"></p>
+      <div class="cover-rule" aria-hidden="true"><span>&#10022;</span></div>
+    </header>
+    <div id="timeline" class="timeline"></div>
+    <footer class="footer"><span class="heart">&#9829;</span> Para tu, siempre.</footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

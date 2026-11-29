@@ -1,0 +1,14 @@
+{
+  "name": "un-recuerdo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Diario cifrado en el cliente (nivel B) con build Node.",
+  "scripts": {
+    "dev": "py -m http.server 5501 --directory dist",
+    "build": ".node\\runtime\\node.exe tools\\prepare.mjs",
+    "test:sec": ".node\\runtime\\node.exe tools\\verify_dist.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}

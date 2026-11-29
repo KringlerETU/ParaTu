@@ -1,0 +1,33 @@
+{
+  "_provisional": false,
+  "_nota": "El orden se calcula desde el DateTime del EXIF de cada JPG (hora del nombre como fallback para el vídeo). Los caption son editables; la suma de count debe seguir siendo 26.",
+  "title": "Un día para recordar",
+  "intro": "Un paseo de un solo día, tantas fotos como ganas de repetirlo. Ábrelo con la contraseña y recórrelo con calma.",
+  "stages": [
+    {
+      "title": "Un comienzo sobre el agua",
+      "caption": "Después de un largo viaje en moto, llegamos a Finca Koki, ese lugar tan bonito que tú descubriste. Comimos algo, conocimos a un curioso pato y nos aventuramos en kayak. Aunque el kayak no parecía estar diseñado para mi tamaño, terminé acostado mientras tú me llevabas.",
+      "count": 4
+    },
+    {
+      "title": "Las primeritas paradas",
+      "caption": "Nos quedamos en cada esquina que merecía una foto, aunque no hubiera ningún motivo especial. Después de hacer tubing, recorrimos la finca caminando, descubrimos nuevos rincones y aprovechamos cada oportunidad para guardar un recuerdo juntos.",
+      "count": 8
+    },
+    {
+      "title": "Una visita a La Granja",
+      "caption": "Después de repetir la aventura en tubing, llegamos a La Granja, donde nos encontramos con unos pavos reales y decidimos probar suerte pescando. No tuvimos mucha suerte: los pececitos eran demasiado pequeños, pero al menos nos llevamos otra experiencia para recordar.",
+      "count": 2
+    },
+    {
+      "title": "Entre puentes y cascadas",
+      "caption": "Después de caminar bastante, llegamos a las cataratas. Para llegar tuvimos que cruzar un puente colgante que puso a prueba mi miedo a las alturas. Finalmente llegamos a la cascada, aunque no pudimos bajar hasta el agua. La aventura continuó en el río, donde disfrutamos de un momento muy bonito juntos, jugando con el agua fría y olvidándonos por un rato de todo lo demás.",
+      "count": 8
+    },
+    {
+      "title": "El final de un día perfecto",
+      "caption": "Para cerrar el día, compartimos un último almuerzo con unas fresas con leche condensada y un elote. Después de tantas actividades, caminatas, risas y aventuras, tocaba regresar a casa. Nos recibió un cielo precioso que parecía la despedida perfecta para un día inolvidable. Un viaje hermoso, de esos que nos recuerdan lo mucho que disfrutamos crear recuerdos juntos. ❤️",
+      "count": 4
+    }
+  ]
+}
