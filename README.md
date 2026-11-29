@@ -1,62 +1,115 @@
-# Un recuerdo
+# Para tu ♥
 
-Página sorpresa con línea temporal vertical, estilo diario de viaje y **cifrado real en el cliente** (nivel B).
+> **Un recuerdo** — un diario de un solo día, contado en cinco etapas y veintiséis instantes.
 
-## Contenido
+Es una página pequeña, sin redes sociales ni rastreadores. Se abre con una contraseña y se recorre como un diario: una línea vertical, tarjetas que se alternan, fotos que aparecen según vas bajando y una canción que acompaña el camino. Todo lo que se ve —textos, fotos, vídeo y música— viaja cifrado.
 
-- `Photos-1-001.zip`: ZIP original (25 JPG + 1 MP4). No se publica.
-- `photos-original/`: archivos extraídos. No se publican.
-- `src/`: fuente legible (textos sin cifrar). No se publica.
-- `tools/`: build y verificación en Python 3.12 (`cryptography`, `Pillow`). No se publica.
-- `public/`: **únicamente** lo que se sube a GitHub Pages.
+**Publicada en:** https://kringleretu.github.io/ParaTu/  
+**Commit de publicación:** `44f6395`
 
-## Requisitos
+---
 
-```powershell
-py -m pip install cryptography Pillow
-```
+## El viaje
 
-## Textos
+El orden no viene por el nombre de los archivos, sino por la hora real guardada en los metadatos de cada foto (`2026-11-21`, de `09:11:18` a `17:17:24`). Así, la primera foto del paseo está al principio.
 
-Edita `src\content.json`. Los textos actuales están marcados como **PROVISIONALES**.
-El campo `count` reparte las 26 piezas en orden cronológico y debe sumar 26.
+| Etapa | Momento | Piezas |
+|---|---|---:|
+| **Un comienzo sobre el agua** | 09:11 – 09:57 | 4 |
+| **Las primeritas paradas** | 10:24 – 10:56 | 8 |
+| **Una visita a La Granja** | 11:20 – 11:54 | 2 |
+| **Entre puentes y cascadas** | 12:52 – 12:55 (incluye el vídeo) | 8 |
+| **El final de un día perfecto** | 13:56 – 17:17 | 4 |
 
-## Build
+Los textos viven en `src/content.json`. Las `count` siempre suman 26; si cambias un título, el `alt` de las fotos se regenera solo.
 
-La contraseña **no se guarda en ningún archivo**. Se pide por prompt oculto, o se pasa como variable de entorno durante la ejecución:
+---
+
+## Cómo se siente
+
+- Una **puerta de acceso** de un solo campo. Si la contraseña falla, el mensaje es siempre el mismo: no da pistas.
+- La **línea temporal** se abre con las primeras imágenes; el resto se descifra al entrar en pantalla.
+- Las fotos son **WebP** (máx. 1600 px, calidad 82), sin EXIF ni GPS.
+- El **vídeo y la música** se cifran tal cual; no se convirtieron.
+- El botón de sonido es un **SVG dibujado**, pequeño y fijo arriba a la derecha: alterna entre altavoz con ondas y altavoz tachado.
+- Se ve bien en móvil, tableta y escritorio; la línea se mueve al lateral en pantallas estrechas.
+- Cero peticiones externas: ni fuentes, ni iconos, ni analítica.
+
+---
+
+## Privacidad, en corto
+
+Nada legible sale del repositorio:
+
+- **PBKDF2-HMAC-SHA256** con 310.000 iteraciones deriva la clave.
+- **AES-256-GCM** cifra cada archivo con su propio IV aleatorio de 12 bytes y un salt nuevo por build.
+- El nombre del archivo se usa como *additional data*, así que no se puede cambiar de sitio sin romper el cifrado.
+- Los **textos también van cifrados** (`texts.enc`); el `manifest.json` solo guarda orden, fecha, `alt`, salt e IV.
+- Un **sentinela cifrado** valida la contraseña antes de pedir cualquier foto.
+- La clave vive solo en memoria; el desbloqueo se guarda en `sessionStorage` y muere al cerrar la pestaña. Nada en `localStorage`.
+- Las Blob URLs se liberan al salir de pantalla y al cerrar la página.
+- El limitador de 5 intentos / 30 s es **de interfaz**, no una defensa de seguridad.
+
+Riesgo honesto: quien descargue los `.enc` puede probar contraseñas offline. PBKDF2 encarece ese intento, pero no lo impide.
+
+---
+
+## Estructura
+
+| Ruta | Qué es | Se publica |
+|---|---|---|
+| `src/` | HTML, CSS, JS y textos en claro | No |
+| `tools/` | Build, cifrado y verificación (Node + `sharp`) | No |
+| `sealed/` | Los `.enc` ya cifrados + `manifest.json` | Sí (como fuente del CI) |
+| `dist/` | Salida generada: estáticos + `.enc` + `.nojekyll` | Sí (a `gh-pages`) |
+| `photos-original/`, `audio/` | Originales locales | No |
+| `env.local`, `env.example` | Contraseña / plantilla | No / sí la plantilla vacía |
+| `.node/`, `.gitportable/`, `node_modules/` | Herramientas portátiles | No |
+| `public/` | Versión anterior, conservada pero ignorada | No |
+
+---
+
+## Trabajar en local
+
+Necesitas el Node portátil incluido en `.node/` y Python para el servidor estático.
 
 ```powershell
 cd D:\web_page
-py tools\build.py
+npm run build          # genera sealed/ y dist/
+npm run test:sec       # descifra y verifica todo
+npm run dev            # http://localhost:5501
 ```
 
-Si prefieres pasarla sin que se muestre:
+La contraseña **nunca está en el código**. Crea `env.local` (ignorado por Git) con una línea:
+
+```text
+SURPRISE_PASSWORD=<tu-contraseña>
+```
+
+O exporta la variable solo en la sesión de terminal:
 
 ```powershell
-$env:BUILD_PASSPHRASE = 'escribe-aqui-la-contraseña'
-py tools\build.py
-py tools\verify.py
-Remove-Item Env:BUILD_PASSPHRASE
+$env:SURPRISE_PASSWORD = '<tu-contraseña>'
+npm run build
+Remove-Item Env:\SURPRISE_PASSWORD
 ```
 
-Usa una contraseña larga (mínimo 12 caracteres; mejor 4 palabras). **Compártela con la persona invitada por otro medio** (por ejemplo, escrita en una nota).
+En CI no hace falta la contraseña: `prepare.mjs --from-sealed` reconstruye `dist/` copiando los `.enc` de `sealed/`. El workflow ejecuta además `verify_dist.mjs --structure`, que revisa la forma sin descifrar nada.
 
-## Ver en local
+> Abrir `index.html` con doble clic no funciona: usa siempre `npm run dev`.
 
-No funciona abriendo el HTML con doble clic (`file://`). Usa un servidor estático:
+---
 
-```powershell
-py -m http.server 5500 --directory public
-```
+## Publicación
 
-Abre `http://localhost:5500`.
+GitHub Actions publica **solo `dist/`** en la rama `gh-pages` con `.nojekyll`, mediante `peaceiris/actions-gh-pages`. En GitHub: **Settings → Pages → Deploy from a branch → `gh-pages` / `(root)`**.
 
-## Publicar
+Los originales, `env.local`, las claves y `node_modules/` están en `.gitignore`. No se hace commit, push ni deploy sin confirmación explícita.
 
-Cuando tengas cuenta de GitHub: inicializa el repo **dentro de `public\`** y publica desde `main`, carpeta `/ (root)`. Así `src\`, `photos-original\`, el ZIP y los textos en claro nunca salen de tu equipo. No se hace commit, push ni deploy sin confirmación explícita.
+---
 
-## Qué es público
+## Frase final
 
-`index.html`, `styles.css`, `app.js` (sin secretos), `config.json` (salt e iteraciones: no son secretos), `content.bin` y `media/00.bin … media/25.bin` (ciphertext AES-256-GCM).
-
-Nota: el MP4 se cifra tal cual; no se le limpian metadatos internos porque no hay `ffmpeg` instalado. Si eso te preocupa, dime y lo revisamos antes de publicar.
+> Después de tantas actividades, caminatas, risas y aventuras, tocaba regresar a casa.  
+> Nos recibió un cielo precioso que parecía la despedida perfecta para un día inolvidable.  
+> **Para tu, siempre. ♥**
